@@ -2,8 +2,28 @@
 <%- include('Partials/main_nav.ejs') %>
 
 <main class="container mt-5">
-    <h1><%= title %></h1>
-    <p>Welcome to Assignment Tracker</p>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="bg-light p-5 rounded">
+                <h1>Welcome to Assignment Tracker</h1>
+
+                <p class="lead">
+                    Stay organized and keep track of your assignments and upcoming deadlines.
+                </p>
+
+                <hr>
+
+                <p>
+                    Assignment Tracker allows students to add, view, update and delete their assignments in one place.
+                </p>
+
+                <a href="/assignments" class="btn btn-primary">
+                    <i class="fa-solid fa-list"></i>
+                    View Assignments
+                </a>
+            </div>
+        </div>
+    </div>
 </main>
 
 <%- include('Partials/footer.ejs') %>
