@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
+<%- include('Partials/header.ejs') %>
+<%- include('Partials/main_nav.ejs') %>
+
+<main class="container mt-5">
     <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+    <p>Welcome to Assignment Tracker</p>
+</main>
+
+<%- include('Partials/footer.ejs') %>

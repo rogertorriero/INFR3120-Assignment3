@@ -15,6 +15,8 @@ var usersRouter = require('./routes/users');
 var app = express();
 
 // Connect to MongoDB
+// MongoDB connetion needs to be disabled temporaly for local testing
+/*
 mongoose.connect(db.URI).catch(function(err) {
   console.error('Connection Error:', err.message);
 
@@ -32,7 +34,7 @@ var mongoDB = mongoose.connection;
 mongoDB.once('open', function() {
   console.log('Connected to MongoDB');
 });
-
+*/
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -42,6 +44,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Bootstrap and Font Awesome
+app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstrap')));
+app.use('/@fortawesome/fontawesome-free', express.static(path.join(__dirname, 'node_modules/@fortawesome/fontawesome-free')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
