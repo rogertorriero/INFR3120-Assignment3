@@ -8,8 +8,7 @@ let Assignment = require('../models/assignment');
 /* Read Operation */
 router.get('/', async(req, res, next) => {
     try {
-        // const Assignmentlist = await Assignment.find();
-        const Assignmentlist = [];
+        const Assignmentlist = await Assignment.find();
         res.render('Assignments/list', {
             title: 'Assignments',
             Assignmentlist: Assignmentlist
@@ -52,6 +51,110 @@ router.post('/add', async(req, res, next) => {
 
 /* Update Operation */
 
+// GET the Edit Assignment page
+router.get('/edit/:id', async(req, res, next) => {
+    try {
+        let id = req.params.id;
+        const assignment = await Assignment.findById(id);
+
+        if (!assignment) {
+            return res.sendStatus(404);
+        }
+
+        res.render('Assignments/edit', {
+            title: 'Edit Assignment',
+            assignment: assignment
+        });
+    }
+    catch(err) {
+        console.log(err);
+        next(err);
+    }
+});
+
+// POST the updated assignment
+router.post('/edit/:id', async(req, res, next) => {
+    try {
+        let id = req.params.id;
+
+        let updatedAssignment = {
+            "name": req.body.name,
+            "course": req.body.course,
+            "dueDate": req.body.dueDate,
+            "priority": req.body.priority,
+            "status": req.body.status
+        };
+
+        const result = await Assignment.updateOne(
+            {_id: id},
+            updatedAssignment,
+            {runValidators: true}
+        );
+
+        if (result.matchedCount === 0) {
+            return res.sendStatus(404);
+        }
+
+        res.redirect('/assignments');
+    }
+    catch(err) {
+        console.log(err);
+        next(err);
+    }
+});
+
 /* Delete Operation */
+
+// GET the Edit Assignment page
+router.get('/edit/:id', async(req, res, next) => {
+    try {
+        let id = req.params.id;
+        const assignment = await Assignment.findById(id);
+
+        if (!assignment) {
+            return res.sendStatus(404);
+        }
+
+        res.render('Assignments/edit', {
+            title: 'Edit Assignment',
+            assignment: assignment
+        });
+    }
+    catch(err) {
+        console.log(err);
+        next(err);
+    }
+});
+
+// POST the updated assignment
+router.post('/edit/:id', async(req, res, next) => {
+    try {
+        let id = req.params.id;
+
+        let updatedAssignment = {
+            "name": req.body.name,
+            "course": req.body.course,
+            "dueDate": req.body.dueDate,
+            "priority": req.body.priority,
+            "status": req.body.status
+        };
+
+        const result = await Assignment.updateOne(
+            {_id: id},
+            updatedAssignment,
+            {runValidators: true}
+        );
+
+        if (result.matchedCount === 0) {
+            return res.sendStatus(404);
+        }
+
+        res.redirect('/assignments');
+    }
+    catch(err) {
+        console.log(err);
+        next(err);
+    }
+});
 
 module.exports = router;

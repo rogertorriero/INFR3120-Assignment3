@@ -8,7 +8,7 @@
             <h1><%= title %></h1>
             <br>
 
-            <!-- Add Assignment Button -->
+            <!-- Add an Assignment Button -->
             <a href="/assignments/add" class="btn btn-success">
                 <i class="fa-solid fa-plus"></i> Add Assignment
             </a>
@@ -22,6 +22,7 @@
                     <th class="text-center">Due Date</th>
                     <th class="text-center">Priority</th>
                     <th class="text-center">Status</th>
+                    <th class="text-center">Actions</th>
                 </tr>
 
                 <!-- Columns -->
@@ -32,6 +33,14 @@
                         <td class="text-center"><%= Assignmentlist[count].dueDate.toISOString().slice(0,10) %></td>
                         <td class="text-center"><%= Assignmentlist[count].priority %></td>
                         <td class="text-center"><%= Assignmentlist[count].status %></td>
+
+                        <!-- Edit Button -->
+                        <td class="text-center">
+                            <a href="/assignments/edit/<%= Assignmentlist[count]._id %>"
+                            class="btn btn-primary">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </a>
+                        </td>
                     </tr>
                 <% } %>
             </table>
