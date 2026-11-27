@@ -1,4 +1,4 @@
-/* Main website styling */
+/* The Main website styling */
 body {
     margin: 0;
     padding: 0;
@@ -54,6 +54,72 @@ h1 {
 
 .table td {
     padding: 12px;
+}
+
+/* Priority and status badges */
+.badge {
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+/* Deadline legend */
+.deadline-legend {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.deadline-legend h6 {
+    color: #183153;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.deadline-legend .deadline-badge {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+/* Due date badge styling */
+.deadline-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+/* Seven or more days remaining */
+.deadline-safe {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* Two to six days remaining */
+.deadline-warning {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+/* Less than two days remaining */
+.deadline-urgent {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* Overdue assignments */
+.deadline-overdue {
+    background-color: #842029;
+    color: white;
+}
+
+/* Completed assignments */
+.deadline-completed {
+    background-color: #198754;
+    color: white;
 }
 
 /* Buttons */
