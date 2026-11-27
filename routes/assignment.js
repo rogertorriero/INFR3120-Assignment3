@@ -157,4 +157,26 @@ router.post('/edit/:id', async(req, res, next) => {
     }
 });
 
+/* Delete Operation */
+
+// Delete an assignment from the database
+router.post('/delete/:id', async(req, res, next) => {
+    try {
+        let id = req.params.id;
+
+        const result = await Assignment.deleteOne({_id: id});
+
+        if (result.deletedCount === 0) {
+            return res.sendStatus(404);
+        }
+
+        res.redirect('/assignments');
+    }
+    catch(err) {
+        console.log(err);
+        next(err);
+    }
+});
+
 module.exports = router;
+
