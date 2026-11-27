@@ -1,6 +1,86 @@
-/* The Main website styling */
+/* Main website styling */
 body {
-    padding: 0;
     margin: 0;
+    padding: 0;
+    padding-bottom: 90px;
     font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #243447;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #183153 !important;
+    padding: 15px 25px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.nav-link {
+    margin-left: 15px;
+}
+
+/* Main content */
+main {
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #183153;
+}
+
+/* Home page */
+.bg-light {
+    background-color: white !important;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+}
+
+/* Assignment table */
+.table {
+    background-color: white;
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: #183153;
+    color: white;
+    padding: 15px;
+}
+
+.table td {
+    padding: 12px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 5px;
+    padding: 8px 15px;
+}
+
+/* Assignment forms */
+fieldset {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    padding: 10px;
+    border-radius: 5px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Footer */
+footer {
+    background-color: #183153;
+    color: white;
+    padding: 15px;
+    text-align: center;
 }
