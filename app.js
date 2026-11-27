@@ -1,13 +1,37 @@
+require('dotenv').config();
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// Database setup
+var mongoose = require('mongoose');
+var db = require('./config/db');
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
 var app = express();
+
+// Connect to MongoDB
+mongoose.connect(db.URI).catch(function(err) {
+  console.error('Connection Error:', err.message);
+
+  // Display individual database server errors
+  if (err.reason && err.reason.servers) {
+    err.reason.servers.forEach(function(server, address) {
+      console.log(address);
+      console.log(server.error);
+    });
+  }
+});
+
+var mongoDB = mongoose.connection;
+
+mongoDB.once('open', function() {
+  console.log('Connected to MongoDB');
+});
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
