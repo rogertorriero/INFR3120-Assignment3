@@ -1,14 +1,14 @@
 <%- include('../Partials/header.ejs') %>
 <%- include('../Partials/main_nav.ejs') %>
 
-<!-- The Main content -->
+<!-- Main content -->
 <main class="container mt-5">
     <div class="row">
         <div class="offset-md-1 col-md-10">
             <h1><%= title %></h1>
             <br>
 
-            <!-- Add an Assignment Button -->
+            <!-- Add Assignment Button -->
             <a href="/assignments/add" class="btn btn-success">
                 <i class="fa-solid fa-plus"></i> Add Assignment
             </a>
@@ -45,7 +45,11 @@
                     <% for(let count=0; count<Assignmentlist.length; count++) { %>
 
                         <%
-                            // Calculate the number of days remaining
+                            // Get assignment priority and status
+                            let priority = String(Assignmentlist[count].priority).trim().toLowerCase();
+                            let status = String(Assignmentlist[count].status).trim().toLowerCase();
+
+                            // Calculate days remaining
                             let today = new Date().toLocaleDateString('sv-SE', {
                                 timeZone: 'America/Toronto'
                             });
@@ -54,10 +58,10 @@
 
                             let daysRemaining = (new Date(dueDate) - new Date(today)) / (1000 * 60 * 60 * 24);
 
-                            // Determine the due date colour
+                            // Determine deadline colour
                             let dateColour = "";
 
-                            if (Assignmentlist[count].status == "Completed") {
+                            if (status == "completed") {
                                 dateColour = "deadline-completed";
                             }
                             else if (daysRemaining < 0) {
@@ -71,6 +75,35 @@
                             }
                             else {
                                 dateColour = "deadline-safe";
+                            }
+
+                            // Determine priority colour
+                            let priorityColour = "bg-secondary";
+
+                            if (status == "completed") {
+                                priorityColour = "bg-success";
+                            }
+                            else if (priority == "high") {
+                                priorityColour = "bg-danger";
+                            }
+                            else if (priority == "medium") {
+                                priorityColour = "bg-warning text-dark";
+                            }
+                            else if (priority == "low") {
+                                priorityColour = "bg-success";
+                            }
+
+                            // Determine status colour
+                            let statusColour = "bg-secondary";
+
+                            if (status == "completed") {
+                                statusColour = "bg-success";
+                            }
+                            else if (status == "in progress") {
+                                statusColour = "bg-primary";
+                            }
+                            else if (status == "pending") {
+                                statusColour = "bg-secondary";
                             }
                         %>
 
@@ -95,39 +128,19 @@
 
                             <!-- Colour-coded Priority -->
                             <td class="text-center">
-
-                                <% if(Assignmentlist[count].status == "Completed") { %>
-                                    <span class="badge bg-success">
-                                        <%= Assignmentlist[count].priority %>
-                                    </span>
-
-                                <% } else if(Assignmentlist[count].priority == "High") { %>
-                                    <span class="badge bg-danger">High</span>
-
-                                <% } else if(Assignmentlist[count].priority == "Medium") { %>
-                                    <span class="badge bg-warning text-dark">Medium</span>
-
-                                <% } else { %>
-                                    <span class="badge bg-success">Low</span>
-                                <% } %>
-
+                                <span class="badge <%= priorityColour %>">
+                                    <%= Assignmentlist[count].priority %>
+                                </span>
                             </td>
 
                             <!-- Colour-coded Status -->
                             <td class="text-center">
-
-                                <% if(Assignmentlist[count].status == "Completed") { %>
-                                    <span class="badge bg-success">Completed</span>
-
-                                <% } else if(Assignmentlist[count].status == "In Progress") { %>
-                                    <span class="badge bg-primary">In Progress</span>
-
-                                <% } else { %>
-                                    <span class="badge bg-secondary">Pending</span>
-                                <% } %>
-
+                                <span class="badge <%= statusColour %>">
+                                    <%= Assignmentlist[count].status %>
+                                </span>
                             </td>
 
+                            <!-- Action Buttons -->
                             <td class="text-center">
 
                                 <!-- Edit Button -->
