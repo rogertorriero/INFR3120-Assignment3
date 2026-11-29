@@ -7,7 +7,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 // Authentication dependencies
-var passport = require('passport');
+var passport = require('./config/passport');
 var session = require('express-session');
 var mongoStoreModule = require('connect-mongo');
 var MongoStore = mongoStoreModule.MongoStore || mongoStoreModule.default || mongoStoreModule;
@@ -31,6 +31,7 @@ mongoDB.once('open', function() {
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var assignmentRouter = require('./routes/assignment');
+var authRouter = require('./routes/auth');
 
 var app = express();
 
@@ -90,6 +91,7 @@ app.use(function(req, res, next) {
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/assignments', assignmentRouter);
+app.use('/auth', authRouter);
 
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {
