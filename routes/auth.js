@@ -2,6 +2,27 @@ let express = require('express');
 let router = express.Router();
 let passport = require('passport');
 
+/* The Login Page */
+
+// Display the login page
+router.get('/login', function(req, res) {
+
+    if (req.isAuthenticated()) {
+        return res.redirect('/assignments');
+    }
+
+    let message = "";
+
+    if (req.query.error == "1") {
+        message = "Authentication failed. Please try again.";
+    }
+
+    res.render('Auth/login', {
+        title: 'Login',
+        message: message
+    });
+});
+
 /* Google Authentication */
 
 // Redirect the user to Google
@@ -35,5 +56,26 @@ router.get('/github/callback',
         res.redirect('/assignments');
     }
 );
+
+/* Logout Operation */
+
+// End the authenticated user's session
+router.post('/logout', function(req, res, next) {
+
+    req.logout(function(err) {
+        if (err) {
+            return next(err);
+        }
+
+        req.session.destroy(function(err) {
+            if (err) {
+                return next(err);
+            }
+
+            res.clearCookie('connect.sid', {path: '/'});
+            res.redirect('/assignments');
+        });
+    });
+});
 
 module.exports = router;

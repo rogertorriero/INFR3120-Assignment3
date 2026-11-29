@@ -1,0 +1,65 @@
+<%- include('../Partials/header.ejs') %>
+<%- include('../Partials/main_nav.ejs') %>
+
+<main class="container mt-5">
+
+    <!-- Message Area -->
+    <% if(message.length > 0) { %>
+        <div class="alert alert-danger">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <div class="row">
+        <div class="offset-md-4 col-md-4">
+
+            <div class="bg-light p-4 rounded text-center">
+
+                <h1>Please Login</h1>
+
+                <p class="text-muted">
+                    Sign in to add, edit and delete assignments.
+                </p>
+
+                <!-- Google Login -->
+                <form action="/auth/google" method="GET"
+                class="mb-3">
+
+                    <button type="submit"
+                    class="btn btn-outline-dark w-100">
+                        <i class="fa-brands fa-google"></i>
+                        Login with Google
+                    </button>
+
+                </form>
+
+                <!-- GitHub Login -->
+                <form action="/auth/github" method="GET"
+                class="mb-3">
+
+                    <button type="submit"
+                    class="btn btn-dark w-100">
+                        <i class="fa-brands fa-github"></i>
+                        Login with GitHub
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <p class="text-muted small">
+                    You can view assignments without logging in.
+                </p>
+
+                <a href="/assignments"
+                class="btn btn-secondary w-100">
+                    Continue as Guest
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<%- include('../Partials/footer.ejs') %>
