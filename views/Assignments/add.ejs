@@ -8,6 +8,8 @@
 
             <form method="post" autocomplete="off">
 
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
                 <!-- Assignment Name -->
                 <fieldset class="form-group mb-3">
                     <label for="name">Assignment Name</label>

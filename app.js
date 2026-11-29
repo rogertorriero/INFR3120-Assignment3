@@ -12,6 +12,9 @@ var session = require('express-session');
 var mongoStoreModule = require('connect-mongo');
 var MongoStore = mongoStoreModule.MongoStore || mongoStoreModule.default || mongoStoreModule;
 
+// Import CSRF protection
+var csrfProtection = require('./middleware/csrf');
+
 // MongoDB configuration
 var mongoose = require('mongoose');
 var db = require('./config/db');
@@ -86,6 +89,9 @@ app.use(function(req, res, next) {
     res.locals.user = req.user || null;
     next();
 });
+
+// Enable CSRF protection
+app.use(csrfProtection);
 
 // Application routes
 app.use('/', indexRouter);

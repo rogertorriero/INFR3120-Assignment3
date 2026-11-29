@@ -52,11 +52,16 @@
                     <!-- Logout -->
                     <li class="nav-item">
                         <form action="/auth/logout" method="POST">
+
+                            <!-- CSRF security token -->
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
                             <button type="submit"
                             class="btn btn-outline-light ms-3">
                                 <i class="fa-solid fa-right-from-bracket"></i>
                                 Logout
                             </button>
+
                         </form>
                     </li>
 
