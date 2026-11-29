@@ -19,4 +19,21 @@ router.get('/google/callback',
     }
 );
 
+/* GitHub Authentication */
+
+// Redirect the user to GitHub
+router.get('/github',
+    passport.authenticate('github')
+);
+
+// Handle GitHub's authentication response
+router.get('/github/callback',
+    passport.authenticate('github', {
+        failureRedirect: '/auth/login?error=1'
+    }),
+    function(req, res) {
+        res.redirect('/assignments');
+    }
+);
+
 module.exports = router;
