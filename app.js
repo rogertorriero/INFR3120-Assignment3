@@ -6,6 +6,12 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// Authentication dependencies
+var passport = require('passport');
+var session = require('express-session');
+var mongoStoreModule = require('connect-mongo');
+var MongoStore = mongoStoreModule.MongoStore || mongoStoreModule.default || mongoStoreModule;
+
 // MongoDB configuration
 var mongoose = require('mongoose');
 var db = require('./config/db');
@@ -28,6 +34,9 @@ var assignmentRouter = require('./routes/assignment');
 
 var app = express();
 
+// Trust Render's reverse proxy
+app.set('trust proxy', 1);
+
 // View engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -42,6 +51,40 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Bootstrap and Font Awesome
 app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstrap')));
 app.use('/@fortawesome/fontawesome-free', express.static(path.join(__dirname, 'node_modules/@fortawesome/fontawesome-free')));
+
+// Verify session secret is configured
+if (!process.env.SESSION_SECRET) {
+    throw new Error('SESSION_SECRET is not configured');
+}
+
+// Configure authentication sessions
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+
+    store: MongoStore.create({
+        mongoUrl: db.URI,
+        collectionName: 'sessions'
+    }),
+
+    cookie: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
+
+// Initialize Passport authentication
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make authenticated user available to EJS pages
+app.use(function(req, res, next) {
+    res.locals.user = req.user || null;
+    next();
+});
 
 // Application routes
 app.use('/', indexRouter);
